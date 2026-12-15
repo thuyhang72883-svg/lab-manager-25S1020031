@@ -1,13 +1,25 @@
 MUC_PHAT = 0
 thiet_bi = [
- {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
- {"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0},
- {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0},
 ]
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
- pass
+    if not ma_sv or so_ngay <= 0:
+        return False
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is not None:
+                return False
+            tb["nguoi_muon"] = ma_sv
+            tb["so_ngay"] = so_ngay
+            return True
+    return False
 def xem_dang_muon():
- pass
+    dang_muon = [tb for tb in thiet_bi if tb["nguoi_muon"] is not None]
+    if not dang_muon:
+        print("Không có thiết bị nào đang được mượn.")
+        return 0
 def tra_thiet_bi(ma_tb, so_ngay_giu):
  pass
 if __name__ == "__main__":
