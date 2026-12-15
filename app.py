@@ -1,14 +1,39 @@
 MUC_PHAT = 0
 thiet_bi = [
- {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
- {"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0},
- {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0},
 ]
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
- pass
+    if not ma_sv or so_ngay <= 0:
+        return False
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is not None:
+                return False
+            tb["nguoi_muon"] = ma_sv
+            tb["so_ngay"] = so_ngay
+            return True
+    return False
 def xem_dang_muon():
- pass
+    dang_muon = [tb for tb in thiet_bi if tb["nguoi_muon"] is not None]
+    if not dang_muon:
+        print("Không có thiết bị nào đang được mượn.")
+        return 0
+    for tb in dang_muon:
+        print(
+            f"{tb['ma']} - {tb['ten']} | SV: {tb['nguoi_muon']} | Số ngày: {tb['so_ngay']}"
+        )
+    return len(dang_muon)
 def tra_thiet_bi(ma_tb, so_ngay_giu):
- pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return -1
+            so_ngay_tre = so_ngay_giu - tb["so_ngay"]
+            tien_phat = so_ngay_tre * MUC_PHAT if so_ngay_tre > 0 else 0
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+            return tien_phat
 if __name__ == "__main__":
  print("Quản lý thiết bị phòng Lab")
